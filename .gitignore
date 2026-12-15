@@ -12,3 +12,7 @@ node_modules/
 vendor
 .idea
 .venv
+
+# Original phone photos (contain GPS); web copies live in assets/img/photos
+*.HEIC
+*.heic
