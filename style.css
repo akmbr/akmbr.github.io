@@ -1,0 +1,124 @@
+/* Simple single-column academic homepage */
+/* Latin Modern: the default LaTeX (Computer Modern) typeface */
+@font-face { font-family: "Latin Modern"; src: url("assets/fonts/LM-regular.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: "Latin Modern"; src: url("assets/fonts/LM-italic.woff2") format("woff2"); font-weight: normal; font-style: italic; font-display: swap; }
+@font-face { font-family: "Latin Modern"; src: url("assets/fonts/LM-bold.woff2") format("woff2"); font-weight: bold; font-style: normal; font-display: swap; }
+@font-face { font-family: "Latin Modern"; src: url("assets/fonts/LM-bold-italic.woff2") format("woff2"); font-weight: bold; font-style: italic; font-display: swap; }
+
+:root {
+  --text: #e2e2e2;
+  --muted: #9b9b9b;
+  --link: #8ab4f8;
+  --rule: #444;
+  --bg: #18181a;
+  --thumb-border: #333;
+  --spotlight: #ff6b6b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  /* Page fills at least the window; the credit bar is the last thing on it */
+  padding: 2.5rem 0 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Latin Modern", "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+main { width: 100%; max-width: calc(820px + 2.5rem); margin: 0 auto 1.5rem; padding: 0 1.25rem; position: relative; }
+main > :first-child { margin-top: 0; }
+/* Header text: two columns. Left: name, subtitle, links. Right: address, then CV and Photographs */
+.header-text { flex: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; }
+.header-text h1 { margin: 0 0 .25rem; }
+.side { display: flex; flex-direction: column; align-items: flex-end; text-align: right; white-space: nowrap; }
+.side address { margin-bottom: .75rem; font-style: normal; font-size: .9rem; line-height: 1.4; color: var(--muted); }
+.cv-link, .scholar-link, .photos-link { font-size: 1.1rem; }
+.scholar-link, .photos-link { margin-top: .2rem; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+h1 { font-size: 2rem; font-weight: normal; margin: 0 0 .25rem; }
+h2 { font-size: 1.35rem; font-weight: normal; margin: 0 0 1rem; }
+h3 { font-size: 1.1rem; font-weight: normal; margin: 1.75rem 0 .75rem; color: var(--muted); }
+
+/* Header: photo left, name + links right */
+.header { display: flex; gap: 2rem; align-items: flex-start; }
+.header img { width: 190px; height: auto; display: block; }
+.header .subtitle { font-size: 1.1rem; color: var(--muted); margin: 0; }
+.header .subtitle + .subtitle { margin-bottom: 1rem; }
+.nav { list-style: none; padding: 0; margin: 0; }
+.nav li { margin: .15rem 0; }
+/* One click selects the whole address for copying */
+.nav .email { user-select: all; -webkit-user-select: all; }
+.nav .here { color: var(--text); }
+
+/* Labeled info table */
+.info { border-collapse: collapse; }
+.info th { text-align: left; vertical-align: top; font-weight: bold; padding: .2rem 1.5rem .2rem 0; white-space: nowrap; }
+.info td { vertical-align: top; padding: .2rem 1rem .2rem 0; }
+.info tr.gap td, .info tr.gap th { padding-top: 1rem; }
+.info .year { color: var(--muted); white-space: nowrap; }
+
+.about p { text-align: justify; }
+.footnote { font-size: .85rem; color: var(--muted); font-family: "Times New Roman", Times, serif; }
+
+/* Lists of papers / notes */
+.entries { list-style: none; padding: 0; margin: 0; }
+.entries li { display: flex; gap: 1.25rem; margin-bottom: 1.5rem; }
+.entries img { width: 130px; height: 95px; object-fit: contain; flex-shrink: 0; border: 1px solid var(--thumb-border); }
+.entries .title { font-weight: bold; }
+.entries .meta { color: var(--muted); }
+.entries .tag { font-size: .8rem; border: 1px solid var(--rule); padding: 0 .35rem; margin-right: .3rem; color: var(--muted); }
+.entries .links a { margin-right: .5rem; }
+
+footer { width: 100%; max-width: calc(820px + 2.5rem); margin: .5rem auto 3rem; padding: 0 1.25rem; font-size: .85rem; color: var(--muted); text-align: center; }
+/* Translucent credit bar at the very end of the page (not fixed: only seen after scrolling to the bottom) */
+.credit-bar {
+  margin-top: auto;
+  padding: .3rem 1rem .25rem;
+  text-align: center; font-size: .75rem; line-height: 1.3; color: var(--muted);
+  background: rgba(40, 40, 44, .6);
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+@media (max-width: 600px) {
+  .header { flex-direction: column; align-items: flex-start; }
+  .header-text { flex-direction: column; align-items: flex-start; gap: 1rem; width: 100%; }
+  .side { align-items: flex-start; text-align: left; }
+  .entries li { flex-direction: column; gap: .5rem; }
+  .info th { padding-right: .75rem; }
+}
+
+
+/* Papers on the homepage: smaller text, no thumbnails */
+.entries.papers { font-size: inherit; }
+.entries.papers li { margin-bottom: 1rem; }
+.entries.papers .tag {
+  font-size: .72em;
+  display: inline-block;
+  line-height: 1;
+  padding: .3em .45em;
+  /* Trim the box to the letters (cap height to baseline) so top and bottom space are equal */
+  text-box: trim-both cap alphabetic;
+  vertical-align: .15em;
+}
+
+.entries.papers .tag.spotlight { color: var(--spotlight); border-color: var(--spotlight); }
+
+
+/* Photographs page */
+.photo-credit { color: var(--muted); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; height: auto; display: block; }
+.gallery figcaption { margin-top: .35rem; font-size: .9rem; color: var(--muted); }
+
+/* Footnote mark in running text: small superscript dagger */
+.fn-mark { font-size: .6em; line-height: 0; vertical-align: .7em; margin: 0 .05em; }
+.fn-mark:hover { text-decoration: none; }
+.fn-mark mjx-container { margin: 0 !important; }
